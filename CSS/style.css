@@ -1,0 +1,285 @@
+/* General Settings */
+
+:root {
+    --primary-color: #00b3a4;
+    --primary-hover: #009b8e;
+    --background-color: #f5f7f8;
+    --text-color: #333333;
+    --border-color: #e5e5e5;
+    --sidebar-width: 240px;
+    --topbar-height: 65px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    direction: ltr;
+    text-align: left;
+}
+
+
+/* Sidebar */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: white;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Logo */
+
+.logo {
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo img {
+    width: 180px;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+
+/* Navigation */
+
+.main-nav {
+    padding: 20px 12px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.sidebar nav a i {
+    width: 20px;
+    text-align: center;
+    color: #888888;
+    font-size: 16px;
+}
+
+.sidebar nav a:hover {
+    background-color: #f0f4f4;
+}
+
+.sidebar nav a.active {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+}
+
+.sidebar nav a.active i {
+    color: white;
+}
+
+
+/* Bottom Navigation */
+
+.bottom-nav {
+    margin-top: auto;
+    padding: 15px 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* Main Area */
+
+.main-area {
+    margin-left: var(--sidebar-width);
+    padding-top: var(--topbar-height);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Top Bar */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-width);
+    right: 0;
+    height: var(--topbar-height);
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    z-index: 10;
+}
+
+
+/* Search Box */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f2f2f2;
+    padding: 10px 15px;
+    border-radius: 5px;
+    width: 300px;
+}
+
+.search-box i {
+    color: #999999;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+
+/* User Profile */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-icon {
+    font-size: 32px;
+    color: var(--primary-color);
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.user-details small {
+    color: #888888;
+    font-size: 12px;
+}
+
+.user-profile .fa-chevron-down {
+    color: #999999;
+    font-size: 12px;
+}
+
+
+/* Page Content */
+
+.content {
+    background-color: white;
+    margin: 20px;
+    padding: 30px;
+    flex: 1;
+    line-height: 1.7;
+}
+
+.content section {
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+h3 {
+    color: #888888;
+    font-weight: normal;
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.intro-image {
+    width: 100%;
+    max-width: 850px;
+    max-height: 300px;
+    object-fit: cover;
+    margin-top: 10px;
+}
+
+.instructions li {
+    margin-bottom: 8px;
+}
+
+
+/* Welcome Form */
+
+.welcome-section input {
+    padding: 9px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    margin: 0 10px;
+    font-size: 14px;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+#welcomeMessage {
+    color: var(--primary-hover);
+    font-weight: bold;
+}
+
+
+/* Footer */
+
+footer {
+    padding: 15px 25px;
+    background-color: white;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    color: #888888;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+}

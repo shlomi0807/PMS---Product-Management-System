@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="IMAGES/favicon.png">
+
+
+    <title>PMS - Home</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <!-- Logo -->
+        <div class="logo">
+            <img src="IMAGES/logo.png">
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="main-nav">
+
+            <a href="index.html" class="active">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-industry"></i>
+                Machines
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-hand"></i>
+                Handles
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                Jigs
+            </a>
+
+        </nav>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+
+            <a href="#">
+                <i class="fa-solid fa-headset"></i>
+                Contact & Support
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Admin Panel
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Area -->
+    <div class="main-area">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search">
+            </div>
+
+            <div class="user-profile">
+
+                <i class="fa-solid fa-circle-user user-icon"></i>
+
+                <div class="user-details">
+                    <span>Guest User</span>
+                    <small>R&D Department</small>
+                </div>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </div>
+
+        </header>
+
+
+        <!-- Home Page Content -->
+        <main class="content">
+
+            <section class="intro">
+
+                <h1>Welcome to PMS</h1>
+
+                <h3>Product Management System</h3>
+
+                <p>
+                    PMS is a centralized system designed to manage
+                    and track products and equipment within the
+                    R&D department.
+                </p>
+
+                <p>
+                    The system provides easy access to information
+                    about machines, handles and jigs.
+                </p>
+
+                <img src="IMAGES/inmode.png" class="intro-image">
+
+            </section>
+
+
+            <section class="instructions">
+
+                <h2>How to use the system</h2>
+
+                <p>
+                    Select the relevant category from the navigation
+                    menu on the left to access its items.
+                </p>
+
+                <ul>
+                    <li><strong>Machines:</strong> Manage and track machines.</li>
+
+                    <li><strong>Handles:</strong> Manage product handles.</li>
+
+                    <li><strong>Jigs:</strong> Manage testing equipment.</li>
+                </ul>
+
+            </section>
+
+
+            <!-- JavaScript Form -->
+            <section class="welcome-section">
+
+                <h2>Get Started</h2>
+
+                <form id="welcomeForm">
+
+                    <label for="userName">Enter your name:</label>
+
+                    <input type="text"
+                           id="userName"
+                           placeholder="Full name"
+                           required>
+
+                    <button type="submit">Submit</button>
+
+                </form>
+
+                <p id="welcomeMessage"></p>
+
+            </section>
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>Product Management System | R&D Department | Designed & Developed by <a href="../index.html">Shlomi Shmuel</a></p>
+
+            <p>
+                Contact:
+                <a href="mailto:support@inmodemd.com">
+                    support@inmodemd.com
+                </a>
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="JS/index.js"></script>
+
+</body>
+</html>
