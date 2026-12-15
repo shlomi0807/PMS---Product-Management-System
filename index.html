@@ -18,8 +18,14 @@
 
 <body>
 
+    <!-- Floating phone menu button; JavaScript switches its icon when opened. -->
+    <button class="menu-toggle" type="button" aria-controls="sidebar"
+            aria-expanded="false" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+    </button>
+
     <!-- Sidebar -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
 
         <!-- Logo -->
         <div class="logo">

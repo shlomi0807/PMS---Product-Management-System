@@ -10,6 +10,7 @@
     --topbar-height: 65px;
 }
 
+/* Keep padding and borders inside the specified dimensions. */
 * {
     box-sizing: border-box;
 }
@@ -37,8 +38,12 @@ body {
     border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
 }
 
+.menu-toggle {
+    display: none;
+}
 
 /* Logo */
 
@@ -115,6 +120,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 
@@ -158,6 +164,7 @@ body {
     outline: none;
     width: 100%;
     font-size: 14px;
+    min-width: 0;
 }
 
 
@@ -203,23 +210,6 @@ body {
 
 .content section {
     margin-bottom: 35px;
-}
-
-h1 {
-    font-size: 34px;
-    margin-top: 0;
-    margin-bottom: 0;
-}
-
-h3 {
-    color: #888888;
-    font-weight: normal;
-    margin-top: 0;
-}
-
-h2 {
-    font-size: 22px;
-    margin-bottom: 10px;
 }
 
 .intro-image {
@@ -282,4 +272,123 @@ footer p {
 footer a {
     color: var(--primary-color);
     text-decoration: none;
+}
+
+/* Tablet: use a narrower sidebar and let the header and form fit the space. */
+@media (max-width: 1100px) {
+    :root {
+        --sidebar-width: 180px;
+    }
+
+    .search-box {
+        flex: 1;
+        min-width: 0;
+        max-width: 300px;
+    }
+
+    .user-profile {
+        flex-shrink: 0;
+    }
+
+    #welcomeForm {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .welcome-section input {
+        min-width: 0;
+        max-width: 100%;
+        margin: 0;
+    }
+}
+
+/* Phone: hide the sidebar until the floating menu button is pressed. */
+@media (max-width: 650px) {
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    .menu-toggle {
+        position: fixed;
+        top: 10px;
+        left: 16px;
+        z-index: 40;
+        display: block;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        font-size: 30px;
+        line-height: 1;
+        box-shadow: 0 3px 12px rgb(0 0 0 / 18%);
+    }
+
+    .menu-toggle:focus-visible {
+        outline: 3px solid var(--text-color);
+        outline-offset: 3px;
+    }
+
+    /* Full-screen navigation; overflow-y on the sidebar allows short screens to scroll. */
+    .sidebar {
+        z-index: 30;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        border-right: none;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        visibility: hidden;
+    }
+
+    body.menu-open .sidebar {
+        visibility: visible;
+    }
+
+    .sidebar .logo {
+        flex-shrink: 0;
+        padding-left: 80px;
+    }
+
+    .main-area {
+        margin-left: 0;
+    }
+
+    .topbar {
+        left: 0;
+        gap: 10px;
+        padding: 0 12px 0 78px;
+    }
+
+    .user-details,
+    .user-profile .fa-chevron-down {
+        display: none;
+    }
+
+    .content {
+        margin: 12px;
+        padding: 20px 16px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    #welcomeForm {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .welcome-section input,
+    .search-box input {
+        font-size: 16px;
+    }
+
+    .welcome-section input {
+        width: 100%;
+    }
+
+    footer {
+        padding: 16px;
+        overflow-wrap: anywhere;
+    }
 }
