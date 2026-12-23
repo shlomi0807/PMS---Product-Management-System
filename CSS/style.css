@@ -10,7 +10,7 @@
     --topbar-height: 65px;
 }
 
-/* Keep padding and borders inside the specified dimensions. */
+/* Include padding and borders in element sizes. */
 * {
     box-sizing: border-box;
 }
@@ -274,7 +274,7 @@ footer a {
     text-decoration: none;
 }
 
-/* Tablet: use a narrower sidebar and let the header and form fit the space. */
+/* Tablet layout */
 @media (max-width: 1100px) {
     :root {
         --sidebar-width: 180px;
@@ -304,7 +304,7 @@ footer a {
     }
 }
 
-/* Phone: hide the sidebar until the floating menu button is pressed. */
+/* Mobile layout */
 @media (max-width: 650px) {
     body.menu-open {
         overflow: hidden;
@@ -329,7 +329,7 @@ footer a {
         outline-offset: 3px;
     }
 
-    /* Full-screen navigation; overflow-y on the sidebar allows short screens to scroll. */
+    /* Full-screen mobile menu */
     .sidebar {
         z-index: 30;
         width: 100%;

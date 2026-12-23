@@ -1,0 +1,123 @@
+/* Frame the entire contact section. */
+.contact {
+    max-width: 720px;
+    margin: 0 auto;
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    padding: 16px;
+}
+
+.contact h1 {
+    margin: 0;
+}
+
+.contact > p {
+    margin: 0 0 22px;
+    color: #60686c;
+}
+
+#contactForm {
+    margin-bottom: 16px;
+}
+
+/* Stack name and email on narrow screens. */
+.contact-details {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 18px;
+}
+
+.contact label {
+    display: block;
+    flex: 1 1 230px;
+    min-width: 0;
+    font-weight: bold;
+}
+
+/* Shared field styles */
+.contact input, .contact select, .contact textarea {
+    display: block;
+    width: 100%;
+    margin: 5px 0 16px;
+    padding: 11px 12px;
+    border: 1px solid #ccd4d6;
+    border-radius: 5px;
+    background: white;
+    color: var(--text-color);
+    font: 16px Arial, sans-serif;
+    outline-color: var(--primary-hover);
+}
+
+.contact textarea {
+    resize: none;
+}
+
+/* Fit the preview inside the form. */
+#attachmentPreview img {
+    display: block;
+    max-width: 100%;
+    max-height: 160px;
+    margin-bottom: 8px;
+}
+
+#attachmentPreview {
+    margin-bottom: 16px;
+}
+
+.contact button {
+    font-size: 15px;
+}
+
+/* Validation errors */
+#contactResult {
+    color: #aa2929;
+}
+
+/* Hide the notice above the screen. */
+#sendConfirmation {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 50;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 10px 20px;
+    background: white;
+    color: #006b61;
+    border: 3px solid var(--primary-color);
+    border-radius: 0 0 4px 4px;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Show the notice at the top. */
+#sendConfirmation.visible {
+    transform: translateX(-50%);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Respect the reduced motion setting. */
+@media (prefers-reduced-motion: no-preference) {
+    #sendConfirmation {
+        transition: transform 0.3s, opacity 0.3s, visibility 0.3s;
+    }
+}
+
+/* Developer links */
+.developer-links {
+    border-top: 1px solid var(--border-color);
+    padding-top: 14px;
+}
+
+.developer-links a {
+    color: #00766b;
+    text-underline-offset: 2px;
+}
+
+.developer-links a:hover {
+    text-decoration: underline;
+}

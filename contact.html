@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMS - Contact & Support</title>
+    <link rel="icon" type="image/png" href="IMAGES/favicon.png">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <!-- Mobile menu button -->
+    <button class="menu-toggle" type="button" aria-controls="sidebar"
+            aria-expanded="false" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+    </button>
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="logo">
+            <img src="IMAGES/logo.png" alt="PMS">
+        </div>
+        <nav class="main-nav">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#"><i class="fa-solid fa-industry"></i> Machines</a>
+            <a href="#"><i class="fa-solid fa-hand"></i> Handles</a>
+            <a href="#"><i class="fa-solid fa-screwdriver-wrench"></i> Jigs</a>
+        </nav>
+        <nav class="bottom-nav">
+            <a href="contact.html" class="active" aria-current="page">
+                <i class="fa-solid fa-headset"></i> Contact & Support
+            </a>
+            <a href="#"><i class="fa-solid fa-gear"></i> Admin Panel</a>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <!-- Search and user profile -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" placeholder="Search" aria-label="Search">
+            </div>
+            <div class="user-profile">
+                <i class="fa-solid fa-circle-user user-icon"></i>
+                <div class="user-details">
+                    <span>Guest User</span>
+                    <small>R&D Department</small>
+                </div>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="contact">
+                <h1>Contact & Support</h1>
+                <p>Report a website issue, suggest an improvement or ask the PMS developer a question.</p>
+
+                <!-- Contact form -->
+                <form id="contactForm">
+                    <div class="contact-details">
+                        <label>Full name
+                            <input name="name" autocomplete="name" placeholder="Your full name" maxlength="80" required>
+                        </label>
+                        <label>Email address
+                            <input type="email" name="email" autocomplete="email" placeholder="you@example.com"
+                                   pattern=".+@.+\..+" maxlength="160" required>
+                        </label>
+                    </div>
+                    <label>Request type
+                        <select name="request" required>
+                            <option value="">Select a request type</option>
+                            <option>Bug report</option>
+                            <option>Feature suggestion</option>
+                            <option>Incorrect information</option>
+                            <option>General question</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+                    <label>Message
+                        <textarea name="message" rows="5" maxlength="2000" dir="auto"
+                                  placeholder="Describe your request..." required></textarea>
+                    </label>
+                    <label>Attach an image (optional)
+                        <input type="file" name="attachment" accept="image/*">
+                    </label>
+                    <div id="attachmentPreview" hidden>
+                        <img alt="Selected image preview">
+                        <button type="button">Remove image</button>
+                    </div>
+                    <button type="submit" disabled><i class="fa-solid fa-paper-plane"></i> Send message</button>
+                    <p id="contactResult" role="status"></p>
+                </form>
+
+                <!-- Temporary confirmation message -->
+                <div id="sendConfirmation" role="status">
+                    <strong>Message sent successfully!</strong>
+                </div>
+
+                <!-- Developer profiles -->
+                <p class="developer-links">
+                    You can explore my projects on <a href="https://github.com/shlomi0807" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    or get in touch with me on <a href="https://www.linkedin.com/in/%D7%A9%D7%9C%D7%95%D7%9E%D7%99-%D7%A9%D7%9E%D7%95%D7%90%D7%9C/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+                </p>
+            </div>
+        </main>
+
+        <!-- Project credits and support email -->
+        <footer>
+            <p>Product Management System | R&D Department | Designed & Developed by <a href="../index.html">Shlomi Shmuel</a></p>
+            <p>Contact: <a href="mailto:support@inmodemd.com">support@inmodemd.com</a></p>
+        </footer>
+    </div>
+
+    <script src="JS/index.js"></script>
+    <script src="JS/contact.js"></script>
+</body>
+</html>
