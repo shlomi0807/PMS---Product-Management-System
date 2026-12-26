@@ -1,15 +1,3 @@
-// Only the home page has a welcome form. Both pages use the phone menu.
-document.getElementById("welcomeForm")?.addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    const name = document.getElementById("userName").value.trim();
-
-    document.getElementById("welcomeMessage").textContent =
-        "Welcome to PMS, " + name + "!";
-
-});
-
 const menuToggle = document.querySelector(".menu-toggle");
 const mainArea = document.querySelector(".main-area");
 const phoneLayout = window.matchMedia("(max-width: 650px)");

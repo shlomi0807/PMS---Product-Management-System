@@ -33,7 +33,7 @@
             <a href="contact.html" class="active" aria-current="page">
                 <i class="fa-solid fa-headset"></i> Contact & Support
             </a>
-            <a href="#"><i class="fa-solid fa-gear"></i> Admin Panel</a>
+            <a href="admin.html" id="adminLink" hidden><i class="fa-solid fa-gear"></i> Admin Panel</a>
         </nav>
     </aside>
 
@@ -44,13 +44,14 @@
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="search" placeholder="Search" aria-label="Search">
             </div>
-            <div class="user-profile">
-                <i class="fa-solid fa-circle-user user-icon"></i>
-                <div class="user-details">
-                    <span>Guest User</span>
-                    <small>R&D Department</small>
-                </div>
-                <i class="fa-solid fa-chevron-down"></i>
+            <!-- Open the account menu from the profile icon. -->
+            <button type="button" class="profile-toggle" popovertarget="userMenu" aria-label="User menu" hidden>
+                <i class="fa-solid fa-circle-user user-icon" aria-hidden="true"></i>
+            </button>
+            <div id="userMenu" popover>
+                <strong id="profileName"></strong>
+                <a href="#">User Settings</a>
+                <button type="button" id="signOut">Logout</button>
             </div>
         </header>
 
@@ -116,6 +117,7 @@
     </div>
 
     <script src="JS/index.js"></script>
+    <script src="JS/login.js"></script>
     <script src="JS/contact.js"></script>
 </body>
 </html>

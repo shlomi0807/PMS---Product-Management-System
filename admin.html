@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PMS - Admin Panel</title>
+    <link rel="icon" type="image/png" href="IMAGES/favicon.png">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body hidden>
+    <!-- Mobile menu button -->
+    <button class="menu-toggle" type="button" aria-controls="sidebar"
+            aria-expanded="false" aria-label="Open navigation menu">
+        <span aria-hidden="true">☰</span>
+    </button>
+
+    <!-- Sidebar navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="logo">
+            <img src="IMAGES/logo.png" alt="PMS">
+        </div>
+        <nav class="main-nav">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="#"><i class="fa-solid fa-industry"></i> Machines</a>
+            <a href="#"><i class="fa-solid fa-hand"></i> Handles</a>
+            <a href="#"><i class="fa-solid fa-screwdriver-wrench"></i> Jigs</a>
+        </nav>
+        <nav class="bottom-nav">
+            <a href="contact.html">
+                <i class="fa-solid fa-headset"></i> Contact & Support
+            </a>
+            <a href="admin.html" id="adminLink" class="active" aria-current="page" hidden>
+                <i class="fa-solid fa-gear"></i> Admin Panel
+            </a>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <!-- Search and user profile -->
+        <header class="topbar">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="userSearch" placeholder="Search users" aria-label="Search users">
+            </div>
+            <!-- Open the account menu from the profile icon. -->
+            <button type="button" class="profile-toggle" popovertarget="userMenu" aria-label="User menu" hidden>
+                <i class="fa-solid fa-circle-user user-icon" aria-hidden="true"></i>
+            </button>
+            <div id="userMenu" popover>
+                <strong id="profileName"></strong>
+                <a href="#">User Settings</a>
+                <button type="button" id="signOut">Logout</button>
+            </div>
+        </header>
+
+        <main class="content">
+            <h1>Admin Panel</h1>
+            <h2>Users</h2>
+            <!-- Keep the table scrollable on small screens. -->
+            <div class="users-table">
+                <table aria-label="Users">
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersList"></tbody>
+                </table>
+            </div>
+            <p id="noUsers" hidden>No users found.</p>
+        </main>
+
+        <!-- Project credits and support email -->
+        <footer>
+            <p>Product Management System | R&D Department | Designed & Developed by <a href="../index.html">Shlomi Shmuel</a></p>
+            <p>Contact: <a href="mailto:support@inmodemd.com">support@inmodemd.com</a></p>
+        </footer>
+    </div>
+
+    <script src="JS/index.js"></script>
+    <script src="JS/admin.js"></script>
+    <script src="JS/login.js"></script>
+</body>
+</html>

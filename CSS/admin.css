@@ -1,0 +1,30 @@
+/* User list */
+.users-table {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.users-table table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table th, .users-table td {
+    padding: 12px;
+    white-space: nowrap;
+}
+
+.users-table th {
+    background: var(--background-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.users-table tbody tr + tr {
+    border-top: 1px solid var(--border-color);
+}
+
+.users-table tbody tr:hover {
+    background: #f0f4f4;
+}

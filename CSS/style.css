@@ -70,7 +70,7 @@ body {
     padding: 20px 12px;
 }
 
-.sidebar nav a {
+.sidebar nav a:not([hidden]) {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -170,33 +170,59 @@ body {
 
 /* User Profile */
 
-.user-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.user-icon {
-    font-size: 32px;
+.profile-toggle {
+    padding: 4px;
+    background: transparent;
     color: var(--primary-color);
+    font-size: 32px;
+    line-height: 1;
 }
 
-.user-details {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+.profile-toggle:hover {
+    background: transparent;
+    color: var(--primary-hover);
 }
 
-.user-details small {
-    color: #888888;
-    font-size: 12px;
+/* Align the menu with the right side of the top bar. */
+#userMenu {
+    position: fixed;
+    inset: var(--topbar-height) 12px auto auto;
+    margin: 0;
+    padding: 6px;
+    width: 200px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
 }
 
-.user-profile .fa-chevron-down {
-    color: #999999;
-    font-size: 12px;
+#profileName {
+    display: block;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border-color);
+    overflow-wrap: anywhere;
 }
 
+/* Match the settings link to the logout button. */
+#userMenu a,
+#userMenu button {
+    display: block;
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: left;
+    background: white;
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+#userMenu a:hover,
+#userMenu button:hover {
+    background: var(--background-color);
+}
+
+#userMenu #signOut {
+    color: #bd2020;
+}
 
 /* Page Content */
 
@@ -225,14 +251,42 @@ body {
 }
 
 
-/* Welcome Form */
+/* Home sign-in form */
 
-.welcome-section input {
+/* Center the form on the sign-in screen. */
+.login-section {
+    min-height: 100vh;
+    padding: 20px;
+    align-content: center;
+}
+
+#loginForm {
+    max-width: 380px;
+    margin: auto;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+#loginForm h1 {
+    margin: 0 0 20px;
+    font-size: 24px;
+}
+
+#loginForm input {
+    display: block;
+    width: 100%;
+    margin: 4px 0 12px;
     padding: 9px 12px;
     border: 1px solid #cccccc;
     border-radius: 4px;
-    margin: 0 10px;
     font-size: 14px;
+}
+
+#loginMessage {
+    color: #aa2929;
+    margin-bottom: 0;
 }
 
 button {
@@ -286,22 +340,6 @@ footer a {
         max-width: 300px;
     }
 
-    .user-profile {
-        flex-shrink: 0;
-    }
-
-    #welcomeForm {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .welcome-section input {
-        min-width: 0;
-        max-width: 100%;
-        margin: 0;
-    }
 }
 
 /* Mobile layout */
@@ -359,11 +397,6 @@ footer a {
         padding: 0 12px 0 78px;
     }
 
-    .user-details,
-    .user-profile .fa-chevron-down {
-        display: none;
-    }
-
     .content {
         margin: 12px;
         padding: 20px 16px;
@@ -373,18 +406,9 @@ footer a {
         font-size: 28px;
     }
 
-    #welcomeForm {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .welcome-section input,
+    #loginForm input,
     .search-box input {
         font-size: 16px;
-    }
-
-    .welcome-section input {
-        width: 100%;
     }
 
     footer {
