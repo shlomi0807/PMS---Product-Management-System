@@ -7,19 +7,16 @@
     <link rel="icon" type="image/png" href="IMAGES/favicon.png">
 
 
-    <title>PMS - Home</title>
+    <title>PMS - Sign in</title>
     
     <!-- CSS -->
     <link rel="stylesheet" href="CSS/style.css">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
     <!-- Sign-in screen -->
-    <main id="authSection" class="login-section">
+    <main class="login-section">
         <form id="loginForm" action="server.php" method="post">
             <h1>Sign in</h1>
 
@@ -31,164 +28,38 @@
 
             <!-- Wait for the session check before enabling sign-in. -->
             <button type="submit" disabled>Sign in</button>
+            <button type="button" class="auth-switch" id="showRegister">Register</button>
             <p>
                     admin: shlomi0807@gmail.com <br>
                     admin pass: admin123456 <br>
                     user: david@gmail.com <br>
                     user pass: user123456 <br>
             </p>
-            <p id="loginMessage" role="status"></p>
         </form>
+
+        <!-- New accounts need admin approval. -->
+        <form id="registerForm" action="server.php" method="post" hidden>
+            <h1>Register</h1>
+            <label for="firstName">First name</label>
+            <input id="firstName" name="firstName" autocomplete="given-name" maxlength="50" required>
+
+            <label for="lastName">Last name</label>
+            <input id="lastName" name="lastName" autocomplete="family-name" maxlength="50" required>
+
+            <label for="registerEmail">Email address</label>
+            <input type="email" id="registerEmail" name="email" autocomplete="email" maxlength="100" required>
+
+            <label for="registerPassword">Password</label>
+
+            <input type="password" id="registerPassword" name="password" autocomplete="new-password"
+                   pattern="[!-~]{8,72}" required>
+
+            <button type="submit">Register</button>
+            <button type="button" class="auth-switch" id="showLogin">Back to sign in</button>
+        </form>
+        <p id="loginMessage" role="status"></p>
     </main>
 
-    <!-- Keep the home screen hidden until sign-in. -->
-    <div id="dashboardSection" hidden>
-        <!-- Mobile menu button -->
-        <button class="menu-toggle" type="button" aria-controls="sidebar"
-                aria-expanded="false" aria-label="Open navigation menu">
-            <span aria-hidden="true">☰</span>
-        </button>
-
-        <!-- Sidebar -->
-        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-
-            <!-- Logo -->
-            <div class="logo">
-                <img src="IMAGES/logo.png">
-            </div>
-
-            <!-- Main Navigation -->
-            <nav class="main-nav">
-
-                <a href="index.html" class="active">
-                    <i class="fa-solid fa-house"></i>
-                    Home
-                </a>
-
-                <a href="#">
-                    <i class="fa-solid fa-industry"></i>
-                    Machines
-                </a>
-
-                <a href="#">
-                    <i class="fa-solid fa-hand"></i>
-                    Handles
-                </a>
-
-                <a href="#">
-                    <i class="fa-solid fa-screwdriver-wrench"></i>
-                    Jigs
-                </a>
-
-            </nav>
-
-            <!-- Bottom Navigation -->
-            <nav class="bottom-nav">
-
-                <a href="contact.html">
-                    <i class="fa-solid fa-headset"></i>
-                    Contact & Support
-                </a>
-
-                <a href="admin.html" id="adminLink" hidden>
-                    <i class="fa-solid fa-gear"></i>
-                    Admin Panel
-                </a>
-
-            </nav>
-
-        </aside>
-
-
-        <!-- Main Area -->
-        <div class="main-area">
-
-            <!-- Top Bar -->
-            <header class="topbar">
-
-                <div class="search-box">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="search" placeholder="Search">
-                </div>
-
-                <!-- Open the account menu from the profile icon. -->
-                <button type="button" class="profile-toggle" popovertarget="userMenu" aria-label="User menu" hidden>
-                    <i class="fa-solid fa-circle-user user-icon" aria-hidden="true"></i>
-                </button>
-                <div id="userMenu" popover>
-                    <strong id="profileName"></strong>
-                    <a href="#">User Settings</a>
-                    <button type="button" id="signOut">Logout</button>
-                </div>
-
-            </header>
-
-
-            <!-- Home Page Content -->
-            <main class="content">
-
-                <section class="intro">
-
-                    <h1 id="welcomeMessage"></h1>
-
-                    <h3>Product Management System</h3>
-
-                    <p>
-                        PMS is a centralized system designed to manage
-                        and track products and equipment within the
-                        R&D department.
-                    </p>
-
-                    <p>
-                        The system provides easy access to information
-                        about machines, handles and jigs.
-                    </p>
-
-                    <img src="IMAGES/inmode.png" class="intro-image">
-
-                </section>
-
-
-                <section class="instructions">
-
-                    <h2>How to use the system</h2>
-
-                    <p>
-                        Select the relevant category from the navigation
-                        menu on the left to access its items.
-                    </p>
-
-                    <ul>
-                        <li><strong>Machines:</strong> Manage and track machines.</li>
-
-                        <li><strong>Handles:</strong> Manage product handles.</li>
-
-                        <li><strong>Jigs:</strong> Manage testing equipment.</li>
-                    </ul>
-
-                </section>
-
-
-            </main>
-
-
-            <!-- Footer -->
-            <footer>
-                <p>Product Management System | R&D Department | Designed & Developed by <a href="../index.html">Shlomi Shmuel</a></p>
-
-                <p>
-                    Contact:
-                    <a href="mailto:support@inmodemd.com">
-                        support@inmodemd.com
-                    </a>
-                </p>
-            </footer>
-
-        </div>
-
-    </div>
-
-    <script src="JS/index.js"></script>
     <script src="JS/login.js"></script>
 
 </body>

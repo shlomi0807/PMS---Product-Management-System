@@ -260,7 +260,7 @@ body {
     align-content: center;
 }
 
-#loginForm {
+.login-section form {
     max-width: 380px;
     margin: auto;
     padding: 24px;
@@ -269,12 +269,12 @@ body {
     border-radius: 6px;
 }
 
-#loginForm h1 {
+.login-section h1 {
     margin: 0 0 20px;
     font-size: 24px;
 }
 
-#loginForm input {
+.login-section input {
     display: block;
     width: 100%;
     margin: 4px 0 12px;
@@ -284,9 +284,24 @@ body {
     font-size: 14px;
 }
 
+.auth-switch {
+    background: transparent;
+    color: #00766b;
+}
+
+.auth-switch:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
 #loginMessage {
+    max-width: 380px;
+    margin: 12px auto 0;
     color: #aa2929;
-    margin-bottom: 0;
+}
+
+#loginMessage.success {
+    color: #00766b;
 }
 
 button {
@@ -406,7 +421,7 @@ footer a {
         font-size: 28px;
     }
 
-    #loginForm input,
+    .login-section input,
     .search-box input {
         font-size: 16px;
     }

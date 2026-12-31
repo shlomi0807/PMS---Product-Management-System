@@ -28,3 +28,32 @@
 .users-table tbody tr:hover {
     background: #f0f4f4;
 }
+
+.users-table th:nth-child(4) {
+    min-width: 96px;
+}
+
+.users-table button {
+    width: 104px;
+    height: 36px;
+    padding: 0 8px;
+}
+
+.users-table .deactivate {
+    background: #bd2020;
+}
+
+.users-table .deactivate:hover {
+    background: #9e1919;
+}
+
+.users-table .delete-user {
+    margin-left: 8px;
+    background: white;
+    border: 1px solid #bd2020;
+    color: #bd2020;
+}
+
+.users-table .delete-user:hover {
+    background: #fff3f3;
+}
